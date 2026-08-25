@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Foresta — Coffee & Cinema | Sumqayıt, Bələdiyyə Parkı</title>
+  <meta name="description" content="La Foresta Coffee & Cinema — Gecələri film, gündüzləri qəhvə. Təbiətin içində gizli dünya. Sumqayıt şəhəri, Bələdiyyə Parkı. Zəngin qəhvə, ləzzətli yeməklər və açıq hava kinosu.">
+  <meta name="keywords" content="La Foresta, coffee cinema, Sumqayıt kofe, Bələdiyyə Parkı, açıq hava film, kofe, səhər yeməyi, kokteyl, restoran, kafe">
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="La Foresta — Coffee & Cinema">
+  <meta property="og:description" content="Gecələri film, gündüzləri qəhvə. Təbiətin içində gizli dünya.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts with Latin Extended & Azerbaijani Character Support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap&subset=latin,latin-ext" rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== PAGE PRELOADER & CURTAIN REVEAL ==================== -->
+  <div class="preloader-curtain" id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-emblem">
+        <svg viewBox="0 0 100 120" class="preloader-svg" fill="none" stroke="var(--color-gold)">
+          <ellipse cx="50" cy="60" rx="42" ry="54" stroke-width="2.5"/>
+          <path d="M50 12 C 55 35, 45 80, 50 108" stroke-width="2.5"/>
+          <line x1="34" y1="42" x2="34" y2="82" stroke-width="2.5"/>
+          <line x1="66" y1="42" x2="66" y2="82" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="preloader-brand">LA' FORESTA</div>
+      <div class="preloader-tagline">TƏBİƏTİN İÇİNDƏ GİZLİ DÜNYA</div>
+      <div class="preloader-counter-wrap">
+        <span class="preloader-counter" id="preloaderCounter">0</span><span class="percent">%</span>
+      </div>
+      <div class="preloader-progress-bar">
+        <div class="preloader-progress-fill" id="preloaderProgress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HEADER & NAVBAR ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <!-- Official Logo Replica -->
+      <a href="#" class="brand-logo" aria-label="La Foresta Ana Səhifə">
+        <div class="logo-emblem">
+          <svg viewBox="0 0 100 120" class="logo-svg" fill="none" stroke="currentColor">
+            <!-- Outer Double Oval -->
+            <ellipse cx="50" cy="60" rx="42" ry="54" stroke="var(--color-gold)" stroke-width="2.5"/>
+            <ellipse cx="50" cy="60" rx="37" ry="49" stroke="var(--color-gold)" stroke-width="1.5"/>
+            <!-- Coffee Bean S-Curve / Path -->
+            <path d="M50 12 C 55 35, 45 80, 50 108" stroke="var(--color-gold)" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Sun & Rays -->
+            <path d="M40 38 A 10 10 0 0 1 60 38" fill="var(--color-gold)" stroke="var(--color-gold)" stroke-width="1.5"/>
+            <line x1="50" y1="23" x2="50" y2="18" stroke="var(--color-gold)" stroke-width="2"/>
+            <line x1="38" y1="26" x2="33" y2="22" stroke="var(--color-gold)" stroke-width="2"/>
+            <line x1="62" y1="26" x2="67" y2="22" stroke="var(--color-gold)" stroke-width="2"/>
+            <line x1="30" y1="34" x2="24" y2="33" stroke="var(--color-gold)" stroke-width="2"/>
+            <line x1="70" y1="34" x2="76" y2="33" stroke="var(--color-gold)" stroke-width="2"/>
+            <!-- Mountains Behind Trees -->
+            <path d="M22 55 L38 38 L50 48 L62 38 L78 55" stroke="var(--color-gold)" stroke-width="2" fill="none"/>
+            <!-- Pine Trees (Left & Right) -->
+            <!-- Left Tree -->
+            <line x1="34" y1="42" x2="34" y2="82" stroke="var(--color-gold)" stroke-width="2.5"/>
+            <path d="M34 44 L20 60 M34 44 L48 60" stroke="var(--color-gold)" stroke-width="2"/>
+            <path d="M34 54 L18 72 M34 54 L50 72" stroke="var(--color-gold)" stroke-width="2"/>
+            <path d="M34 64 L16 82 M34 64 L52 82" stroke="var(--color-gold)" stroke-width="2"/>
+            <!-- Right Tree -->
+            <line x1="66" y1="42" x2="66" y2="82" stroke="var(--color-gold)" stroke-width="2.5"/>
+            <path d="M66 44 L52 60 M66 44 L80 60" stroke="var(--color-gold)" stroke-width="2"/>
+            <path d="M66 54 L50 72 M66 54 L82 72" stroke="var(--color-gold)" stroke-width="2"/>
+            <path d="M66 64 L48 82 M66 64 L84 82" stroke="var(--color-gold)" stroke-width="2"/>
+            <!-- Ribbon Banner -->
+            <path d="M20 90 Q 50 82 80 90 L 78 98 Q 50 90 22 98 Z" fill="var(--color-forest-dark)" stroke="var(--color-gold)" stroke-width="1.5"/>
+            <text x="50" y="93" text-anchor="middle" fill="var(--color-gold)" font-size="7" font-family="'Cinzel', serif" font-weight="bold" letter-spacing="1">LA FORESTA</text>
+          </svg>
+        </div>
+        <div class="logo-text-group">
+          <span class="logo-title">LA' FORESTA</span>
+          <span class="logo-subtitle">COFFEE &amp; CINEMA</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="nav-menu" id="navMenu" aria-label="Əsas Menyu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#hero" class="nav-link active">ANA SƏHİFƏ</a></li>
+          <li class="nav-item"><a href="#about" class="nav-link">HAQQIMIZDA</a></li>
+          <li class="nav-item"><a href="#menu-showcase" class="nav-link">MENYU</a></li>
+          <li class="nav-item"><a href="#breakfast" class="nav-link">SƏHƏR SETLƏRİ</a></li>
+          <li class="nav-item"><a href="#cinema-section" class="nav-link">CINEMA</a></li>
+          <li class="nav-item"><a href="#location" class="nav-link">ÜNVAN &amp; ƏLAQƏ</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <!-- Search Trigger -->
+        <button class="action-btn" id="searchBtn" aria-label="Menyuda axtarış" title="Menyuda axtarış">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- WhatsApp Quick Booking -->
+        <a href="https://wa.me/994771017667?text=Salam%2C+La+Foresta-da+rezervasiya+etm%C9%99k+ist%C9%99yir%C9%99m" target="_blank" rel="noopener noreferrer" class="btn btn-gold-header" title="WhatsApp Rezervasiya">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.02L7.55 18.84L4.44 19.66L5.27 16.62L5.07 16.31C4.26 15.01 3.81 13.48 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/>
+          </svg>
+          <span>REZERV</span>
+        </a>
+
+        <!-- Cart Trigger -->
+        <button class="action-btn cart-trigger" id="cartBtn" aria-label="Səbət" title="Səbət">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <!-- Mobile Toggle -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menyunu aç">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION (PREMIUM & CINEMATIC) ==================== -->
+  <section class="hero-section" id="hero">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-glow-accent"></div>
+    
+    <div class="container hero-container text-center">
+      <div class="hero-content-center">
+        <!-- Luxury Brand Emblem Accent -->
+        <div class="hero-emblem-badge">
+          <svg viewBox="0 0 100 120" class="hero-badge-svg" fill="none" stroke="currentColor">
+            <ellipse cx="50" cy="60" rx="42" ry="54" stroke="var(--color-gold)" stroke-width="2.5"/>
+            <ellipse cx="50" cy="60" rx="37" ry="49" stroke="var(--color-gold)" stroke-width="1.5"/>
+            <path d="M50 12 C 55 35, 45 80, 50 108" stroke="var(--color-gold)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M40 38 A 10 10 0 0 1 60 38" fill="var(--color-gold)" stroke="var(--color-gold)" stroke-width="1.5"/>
+            <line x1="50" y1="23" x2="50" y2="18" stroke="var(--color-gold)" stroke-width="2"/>
+            <line x1="38" y1="26" x2="33" y2="22" stroke="var(--color-gold)" stroke-width="2"/>
+            <line x1="62" y1="26" x2="67" y2="22" stroke="var(--color-gold)" stroke-width="2"/>
+            <path d="M22 55 L38 38 L50 48 L62 38 L78 55" stroke="var(--color-gold)" stroke-width="2" fill="none"/>
+            <line x1="34" y1="42" x2="34" y2="82" stroke="var(--color-gold)" stroke-width="2.5"/>
+            <path d="M34 44 L20 60 M34 44 L48 60" stroke="var(--color-gold)" stroke-width="2"/>
+            <path d="M34 54 L18 72 M34 54 L50 72" stroke="var(--color-gold)" stroke-width="2"/>
+            <line x1="66" y1="42" x2="66" y2="82" stroke="var(--color-gold)" stroke-width="2.5"/>
+            <path d="M66 44 L52 60 M66 44 L80 60" stroke="var(--color-gold)" stroke-width="2"/>
+            <path d="M66 54 L50 72 M66 54 L82 72" stroke="var(--color-gold)" stroke-width="2"/>
+            <path d="M20 90 Q 50 82 80 90 L 78 98 Q 50 90 22 98 Z" fill="var(--color-forest-dark)" stroke="var(--color-gold)" stroke-width="1.5"/>
+            <text x="50" y="93" text-anchor="middle" fill="var(--color-gold)" font-size="7" font-family="'Cinzel', serif" font-weight="bold" letter-spacing="1">LA FORESTA</text>
+          </svg>
+        </div>
+
+        <div class="hero-kicker-centered">
+          <span class="kicker-line-short"></span>
+          <span class="kicker-text-gold">TƏBİƏTİN İÇİNDƏ GİZLİ DÜNYA</span>
+          <span class="kicker-line-short"></span>
+        </div>
+
+        <!-- Big Coffee Shop Name -->
+        <h1 class="hero-brand-headline">
+          LA' FORESTA
+        </h1>
+        <div class="hero-brand-subheadline">
+          COFFEE &amp; CINEMA
+        </div>
+
+        <p class="hero-tagline-text">
+          Gecələri film, gündüzləri qəhvə
+        </p>
+
+        <!-- Location & Working Hours Badges -->
+        <div class="hero-pills-row">
+          <span class="luxury-pill">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            Sumqayıt, Bələdiyyə Parkı
+          </span>
+          <span class="luxury-pill">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            10:00 – 00:00
+          </span>
+        </div>
+
+        <div class="hero-cta-buttons">
+          <a href="#menu-showcase" class="btn btn-luxury-gold btn-pill">Menyunu Kəşf Et</a>
+          <a href="https://wa.me/994771017667?text=Salam%2C+La+Foresta-da+masa+v%C9%99+ya+kino+gec%C9%99si+rezerv+etm%C9%99k+ist%C9%99yir%C9%99m" target="_blank" rel="noopener noreferrer" class="btn btn-luxury-outline btn-pill">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" style="margin-right:8px;">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.02L7.55 18.84L4.44 19.66L5.27 16.62L5.07 16.31C4.26 15.01 3.81 13.48 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/>
+            </svg>
+            Masa Rezervasiyası
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HIGHLIGHT RIBBON BAR ==================== -->
+  <section class="features-bar" id="about">
+    <div class="container">
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+              <line x1="6" y1="2" x2="6" y2="5"></line>
+              <line x1="10" y1="2" x2="10" y2="5"></line>
+              <line x1="14" y1="2" x2="14" y2="5"></line>
+            </svg>
+          </div>
+          <div class="feature-info">
+            <h3 class="feature-title">XÜSUSİ QƏHVƏLƏR</h3>
+            <p class="feature-text">İsti &amp; buzlu premium qəhvə çeşidləri</p>
+          </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+              <line x1="7" y1="2" x2="7" y2="22"></line>
+              <line x1="17" y1="2" x2="17" y2="22"></line>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <line x1="2" y1="7" x2="7" y2="7"></line>
+              <line x1="2" y1="17" x2="7" y2="17"></line>
+              <line x1="17" y1="17" x2="22" y2="17"></line>
+              <line x1="17" y1="7" x2="22" y2="7"></line>
+            </svg>
+          </div>
+          <div class="feature-info">
+            <h3 class="feature-title">CINEMA GECƏLƏRİ</h3>
+            <p class="feature-text">Açıq havada sevilən filmlərin nümayişi</p>
+          </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2Z"></path>
+              <path d="M8.5 14.5c2.5 1 5.5-1 7-5.5-3 0-5.5 2-7 5.5Z"></path>
+              <path d="M12 7v5"></path>
+            </svg>
+          </div>
+          <div class="feature-info">
+            <h3 class="feature-title">PARK MƏNZƏRƏSİ</h3>
+            <p class="feature-text">Bələdiyyə Parkında təmiz hava və rahatlıq</p>
+          </div>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+              <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+              <circle cx="12" cy="13" r="3"></circle>
+            </svg>
+          </div>
+          <div class="feature-info">
+            <h3 class="feature-title">ZƏNGİN MƏTBƏX</h3>
+            <p class="feature-text">Səhər setləri, rollar, sendviç və pastalar</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CINEMA & COFFEE STORY BANNER ==================== -->
+  <section class="cinema-banner" id="cinema-section">
+    <div class="container cinema-inner">
+      <div class="cinema-visual-col">
+        <div class="cinema-img-frame">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80" alt="La Foresta Cinema Night" class="cinema-img">
+          <div class="cinema-badge">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span>MOVIE NIGHT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cinema-content-col">
+        <span class="sub-heading">GECƏLƏRİ FİLM, GÜNDÜZLƏRİ QƏHVƏ</span>
+        <h2 class="section-headline">Açıq Hava Kinosu &amp; Xüsusi Atmosfer</h2>
+        <p class="lead-text">
+          Günün yorğunluğunu La Foresta-nın sehrli təbiət mənzərəsində, ətirli qəhvə və açıq havada kino seansı ilə çıxarın.
+        </p>
+        <div class="cinema-perks">
+          <div class="perk-item">
+            <span class="perk-icon">🎬</span>
+            <div>
+              <strong>Sevimli Filmlər</strong>
+              <p>Dünya kinosunun ən bəyənilən nümunələri</p>
+            </div>
+          </div>
+          <div class="perk-item">
+            <span class="perk-icon">🍿</span>
+            <div>
+              <strong>Ləzzətli Dadlar</strong>
+              <p>Kokteyllər, qəlyanaltılar və xüsusi içkilər</p>
+            </div>
+          </div>
+        </div>
+        <a href="https://wa.me/994771017667?text=Salam%2C+bu+axsamki+kino+seansi+haqqinda+melumat+almaq+ve+yer+rezerv+etmek+isteyirem" target="_blank" rel="noopener noreferrer" class="btn btn-gold-solid btn-pill">
+          Kino Seansına Yer Rezerv Et
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COMPREHENSIVE MENU SECTION ==================== -->
+  <section class="menu-section" id="menu-showcase">
+    <div class="container">
+      <div class="section-title-wrap text-center">
+        <span class="sub-heading">LA FORESTA MENYU</span>
+        <h2 class="main-heading">Ləzzət Dolu Seçimlərimiz</h2>
+        <div class="ornament-divider">
+          <span class="line"></span>
+          <svg class="coffee-bean-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <ellipse cx="12" cy="12" rx="9" ry="6" transform="rotate(-45 12 12)"/>
+            <path d="M8 8 C 11 11, 13 13, 16 16" stroke="#f5f0eb" stroke-width="1.5" fill="none"/>
+          </svg>
+          <span class="line"></span>
+        </div>
+      </div>
+
+      <!-- Menu Category Filters -->
+      <div class="category-tabs" id="categoryTabs">
+        <button class="cat-tab active" data-filter="all">HAMISI</button>
+        <button class="cat-tab" data-filter="kofeler">☕ KOFELƏR</button>
+        <button class="cat-tab" data-filter="buzlu-kofeler">🧊 BUZLU KOFELƏR</button>
+        <button class="cat-tab" data-filter="dondurma-milkshake">🍦 DONDURMA &amp; SHAKE</button>
+        <button class="cat-tab" data-filter="serinlesdirici">🍋 SƏRİNLƏŞDİRİCİ</button>
+        <button class="cat-tab" data-filter="kokteyller">🍸 KOKTEYLLƏR</button>
+        <button class="cat-tab" data-filter="caylar">🫖 ÇAYLAR</button>
+        <button class="cat-tab" data-filter="isti-alternativ">🍵 İSTİ İÇKİLƏR</button>
+        <button class="cat-tab" data-filter="yemekler">🥪 YEMƏKLƏR &amp; PASTA</button>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="menu-grid" id="menuGrid">
+        <!-- Dynamically rendered via app.js with initial 4 items -->
+      </div>
+
+      <!-- View All Menu Button Container -->
+      <div class="menu-action-wrap text-center" id="menuActionWrap">
+        <button class="btn btn-luxury-gold btn-pill" id="toggleAllMenuBtn">
+          <span id="allMenuBtnText">BÜTÜN MENYU</span>
+          <svg id="allMenuBtnIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left: 8px; transition: transform 0.3s ease;">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BREAKFAST SETS SPOTLIGHT ==================== -->
+  <section class="breakfast-section" id="breakfast">
+    <div class="container">
+      <div class="section-title-wrap text-center">
+        <span class="sub-heading">GÜNÜNƏ XOŞ BİR BAŞLANĞIC</span>
+        <h2 class="main-heading">Zəngin Səhər Setləri</h2>
+        <p class="section-lead">Təzə və keyfiyyətli məhsullar, günlük təzə hazırlanır, sevgi ilə süfrənizə təqdim edilir.</p>
+        <div class="ornament-divider">
+          <span class="line"></span>
+          <svg class="coffee-bean-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <ellipse cx="12" cy="12" rx="9" ry="6" transform="rotate(-45 12 12)"/>
+            <path d="M8 8 C 11 11, 13 13, 16 16" stroke="#f5f0eb" stroke-width="1.5" fill="none"/>
+          </svg>
+          <span class="line"></span>
+        </div>
+      </div>
+
+      <div class="breakfast-grid">
+        <!-- 2 Nəfərlik Set -->
+        <div class="breakfast-card">
+          <div class="breakfast-img-wrap">
+            <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=700&q=80" alt="La Foresta Səhər Seti 2 Nəfərlik" loading="lazy">
+            <span class="set-price-badge">30.00 ₼</span>
+          </div>
+          <div class="breakfast-body">
+            <h3 class="breakfast-title">SƏHƏR SETİ (2 NƏFƏRLİK)</h3>
+            <p class="breakfast-tagline">İki nəfərlik bol çeşidli ənənəvi və müasir səhər yeməyi</p>
+            <div class="ingredients-list">
+              <span>Portağal</span> • <span>Saçaq Pendir</span> • <span>AzərSüd Kərə Yağı</span> • <span>İsmayıllı Qaymağı</span> • <span>Simit Çörək</span> • <span>Pide</span> • <span>Damla Arbal Bal</span> • <span>Ovçular Sosis</span> • <span>Zeytun (Qara &amp; Yaşıl)</span> • <span>Mozarella</span> • <span>Şor</span> • <span>Kolbasa Çeşidləri</span> • <span>Ağ Pendir</span> • <span>Yumurta</span> • <span>Kruassan</span> • <span>Siqara Börəyi</span> • <span>Çiyələk Mürəbbəsi</span> • <span>Şokolad Yağı</span> • <span>Tərəvəzlər</span> • <span>Pankek</span> • <span>Pomidor Yumurta</span> • <span>Sucuklu Yumurta</span> • <strong>Dəmlənmə Çay</strong>
+            </div>
+            <div class="breakfast-footer">
+              <button class="btn btn-gold-solid add-to-cart-btn" data-id="set-2" data-name="Səhər Seti (2 nəfərlik)" data-price="30.00">SƏBƏTƏ ƏLAVƏ ET</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Nəfərlik Set -->
+        <div class="breakfast-card featured-set">
+          <div class="breakfast-img-wrap">
+            <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=700&q=80" alt="La Foresta Səhər Seti 4 Nəfərlik" loading="lazy">
+            <span class="set-price-badge">55.00 ₼</span>
+          </div>
+          <div class="breakfast-body">
+            <h3 class="breakfast-title">SƏHƏR SETİ (4 NƏFƏRLİK)</h3>
+            <p class="breakfast-tagline">Ailəvi və dostlarla unudulmaz böyük süfrə təcrübəsi</p>
+            <div class="ingredients-list">
+              <span>Bütün zəngin 2 nəfərlik çeşidlərin 4 nəfərlik bol porsiyaları</span> • <span>İsti Kruassanlar &amp; Siqara Börəkləri</span> • <span>Tava Pomidor &amp; Sucuklu Yumurtalar</span> • <span>Pankeklər &amp; Mürəbbələr</span> • <span>Pendir və Qaymaq boşqabları</span> • <strong>Böyük Çaydan Çay</strong>
+            </div>
+            <div class="breakfast-footer">
+              <button class="btn btn-gold-solid add-to-cart-btn" data-id="set-4" data-name="Səhər Seti (4 nəfərlik)" data-price="55.00">SƏBƏTƏ ƏLAVƏ ET</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LOCATION & GOOGLE MAPS ==================== -->
+  <section class="location-section" id="location">
+    <div class="container">
+      <div class="location-grid">
+        <div class="location-info-card">
+          <span class="sub-heading">BİZİ ZİYARƏT EDİN</span>
+          <h2 class="location-title">La Foresta — Coffee &amp; Cinema</h2>
+          <p class="location-desc">
+            Sumqayıt şəhərinin ən gözəl guşəsində, Bələdiyyə Parkının daxilində təmiz hava və təbiətin harmoniyasında sizi gözləyirik.
+          </p>
+
+          <ul class="contact-card-list">
+            <li>
+              <div class="contact-icon">📍</div>
+              <div>
+                <strong>Ünvan:</strong>
+                <p>Sumqayıt şəhəri, Bələdiyyə Parkı</p>
+              </div>
+            </li>
+            <li>
+              <div class="contact-icon">⏰</div>
+              <div>
+                <strong>İş Saatları:</strong>
+                <p>Hər gün: 10:00 – 00:00</p>
+              </div>
+            </li>
+            <li>
+              <div class="contact-icon">📞</div>
+              <div>
+                <strong>Əlaqə &amp; WhatsApp:</strong>
+                <p><a href="https://wa.me/994771017667" target="_blank" rel="noopener">+994 77 101 76 67</a></p>
+              </div>
+            </li>
+            <li>
+              <div class="contact-icon">📸</div>
+              <div>
+                <strong>Instagram:</strong>
+                <p><a href="https://www.instagram.com/laforesta.coffee" target="_blank" rel="noopener">@laforesta.coffee</a></p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="location-actions">
+            <a href="https://maps.app.goo.gl/AS5J9LYziDC5EUQt5" target="_blank" rel="noopener noreferrer" class="btn btn-gold-solid btn-pill">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px;">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+              </svg>
+              Xəritədə Aç (Google Maps)
+            </a>
+          </div>
+        </div>
+
+        <div class="location-map-frame">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3032.5!2d49.66!3d40.59!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDM1JzI0LjAiTiA0OcKwMzknMzYuMCJF!5e0!3m2!1sen!2saz!4v1690000000000!5m2!1sen!2saz" 
+            width="100%" 
+            height="100%" 
+            style="border:0; min-height: 400px; border-radius: 16px;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade"
+            title="La Foresta Sumqayıt Bələdiyyə Parkı Xəritə">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <!-- Col 1: Brand -->
+        <div class="footer-col brand-col">
+          <a href="#" class="brand-logo footer-logo">
+            <div class="logo-emblem mini">
+              <svg viewBox="0 0 100 120" class="logo-svg" fill="none" stroke="currentColor">
+                <ellipse cx="50" cy="60" rx="42" ry="54" stroke="var(--color-gold)" stroke-width="3"/>
+                <path d="M50 12 C 55 35, 45 80, 50 108" stroke="var(--color-gold)" stroke-width="3"/>
+                <line x1="34" y1="42" x2="34" y2="82" stroke="var(--color-gold)" stroke-width="3"/>
+                <line x1="66" y1="42" x2="66" y2="82" stroke="var(--color-gold)" stroke-width="3"/>
+              </svg>
+            </div>
+            <div class="logo-text-group">
+              <span class="logo-title">LA' FORESTA</span>
+              <span class="logo-subtitle">COFFEE &amp; CINEMA</span>
+            </div>
+          </a>
+          <p class="footer-about-text">
+            Gecələri film, gündüzləri qəhvə. Təbiətin içində gizli dünya. Ən xoş xatirələrinizi La Foresta ilə unudulmaz edin.
+          </p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/laforesta.coffee" target="_blank" rel="noopener" aria-label="Instagram" class="social-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="https://wa.me/994771017667" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.02L7.55 18.84L4.44 19.66L5.27 16.62L5.07 16.31C4.26 15.01 3.81 13.48 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/740913232434273" target="_blank" rel="noopener" aria-label="Facebook" class="social-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: İş Saatları -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">İŞ SAATLARI</h3>
+          <ul class="footer-schedule">
+            <li>
+              <span class="day">Hər gün:</span>
+              <span class="time">10:00 – 00:00</span>
+            </li>
+            <li>
+              <span class="day">Kino Seansları:</span>
+              <span class="time">Hər axşam</span>
+            </li>
+            <li>
+              <span class="day">Səhər Yeməyi:</span>
+              <span class="time">10:00 – 14:00</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Keçidlər -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">BÖLMƏLƏR</h3>
+          <ul class="footer-nav">
+            <li><a href="#hero">Ana Səhifə</a></li>
+            <li><a href="#menu-showcase">Bütün Menyu</a></li>
+            <li><a href="#breakfast">Səhər Setləri</a></li>
+            <li><a href="#cinema-section">Cinema Gecələri</a></li>
+            <li><a href="#location">Xəritə və Ünvan</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Əlaqə -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">ƏLAQƏ</h3>
+          <ul class="footer-contact">
+            <li>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Sumqayıt şəhəri, Bələdiyyə Parkı</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <span>+994 77 101 76 67</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path></svg>
+              <span>@laforesta.coffee</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p class="copyright-text">Copyright &copy; 2026 La Foresta — Coffee &amp; Cinema. Bütün hüquqlar qorunur.</p>
+        <div class="footer-extra-links">
+          <span>Sumqayıt, Bələdiyyə Parkı</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CART DRAWER ==================== -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Səbət paneli">
+    <div class="cart-drawer-header">
+      <div class="cart-header-title">
+        <h3>SİZİN SƏBƏTİNİZ</h3>
+        <span class="cart-total-badge" id="cartDrawerCount">0 Məhsul</span>
+      </div>
+      <button class="close-btn" id="closeCartBtn" aria-label="Bağla">✕</button>
+    </div>
+
+    <div class="cart-drawer-body" id="cartDrawerBody">
+      <div class="cart-empty-state">
+        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <p>Səbətinizdə hazırda məhsul yoxdur</p>
+        <a href="#menu-showcase" class="btn btn-dark-pill btn-sm close-cart-link">Menyuya Bax</a>
+      </div>
+      <div class="cart-items-list" id="cartItemsList"></div>
+    </div>
+
+    <div class="cart-drawer-footer" id="cartDrawerFooter" style="display: none;">
+      <div class="cart-subtotal-row">
+        <span>Cəmi Məbləğ:</span>
+        <span class="cart-total-price" id="cartTotalPrice">0.00 ₼</span>
+      </div>
+      <p class="tax-shipping-note">Sifarişinizi WhatsApp üzərindən birbaşa göndərin</p>
+      <button class="btn btn-gold-solid btn-block checkout-btn" id="checkoutBtn">WHATSAPP İLƏ SİFARİŞ ET</button>
+    </div>
+  </aside>
+  <div class="backdrop-overlay" id="backdropOverlay"></div>
+
+  <!-- ==================== FULL MENU LIST MODAL (RESTAURANT MENU SHEET) ==================== -->
+  <div class="full-menu-modal" id="fullMenuModal" data-lenis-prevent="true" aria-label="Bütün Menyu Siyahısı">
+    <div class="full-menu-dialog" data-lenis-prevent="true">
+      <!-- Modal Header -->
+      <div class="full-menu-header">
+        <div class="modal-brand-wrap">
+          <div class="modal-logo-emblem">
+            <svg viewBox="0 0 100 120" width="30" height="36" fill="none" stroke="var(--color-gold)">
+              <ellipse cx="50" cy="60" rx="42" ry="54" stroke-width="2.5"/>
+              <path d="M50 12 C 55 35, 45 80, 50 108" stroke-width="2.5"/>
+              <line x1="34" y1="42" x2="34" y2="82" stroke-width="2.5"/>
+              <line x1="66" y1="42" x2="66" y2="82" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="full-menu-title">LA' FORESTA MENYU</h2>
+            <p class="full-menu-sub">Bütün kateqoriyalar və qiymətlər</p>
+          </div>
+        </div>
+        
+        <!-- Search inside Full Menu -->
+        <div class="full-menu-search-wrap">
+          <input type="text" id="menuListSearchInput" placeholder="Menyuda axtarın..." aria-label="Menyuda axtarış">
+        </div>
+
+        <button class="close-menu-modal-btn" id="closeFullMenuBtn" aria-label="Menyunu Bağla">✕</button>
+      </div>
+
+      <!-- Category Filter Pills inside Modal -->
+      <div class="modal-category-bar" id="modalCategoryBar" data-lenis-prevent="true">
+        <button class="modal-cat-chip active" data-cat="all">Hamısı</button>
+        <button class="modal-cat-chip" data-cat="kofeler">☕ Kofelər</button>
+        <button class="modal-cat-chip" data-cat="buzlu-kofeler">🧊 Buzlu Kofelər</button>
+        <button class="modal-cat-chip" data-cat="dondurma-milkshake">🍦 Dondurma &amp; Shake</button>
+        <button class="modal-cat-chip" data-cat="serinlesdirici">🍋 Sərinləşdirici &amp; Şirələr</button>
+        <button class="modal-cat-chip" data-cat="kokteyller">🍸 Kokteyllər</button>
+        <button class="modal-cat-chip" data-cat="caylar">🫖 Çaylar</button>
+        <button class="modal-cat-chip" data-cat="isti-alternativ">🍵 İsti İçkilər</button>
+        <button class="modal-cat-chip" data-cat="yemekler">🍝 Yemək &amp; Pasta</button>
+        <button class="modal-cat-chip" data-cat="seher-setleri">🍳 Səhər Setləri</button>
+        <button class="modal-cat-chip" data-cat="elaveler">➕ Əlavələr</button>
+      </div>
+
+      <!-- Modal Body (Categorized Clean List) -->
+      <div class="full-menu-body" id="fullMenuBody" data-lenis-prevent="true">
+        <!-- Dynamically rendered list view via app.js -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="full-menu-footer">
+        <span class="footer-hint">Məhsulun yanındakı «+» düyməsinə basaraq səbətə əlavə edə bilərsiniz</span>
+        <button class="btn btn-luxury-gold btn-sm" id="viewCartFromMenuBtn">Səbətə Bax (<span id="menuModalCartCount">0</span>)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SEARCH MODAL ==================== -->
+  <div class="search-modal" id="searchModal" aria-label="Menyu Axtarışı">
+    <div class="search-modal-content">
+      <div class="search-modal-header">
+        <input type="text" id="searchInput" placeholder="Menyuda axtarın (məs: Latte, Mojito, Roll, Şorba)...">
+        <button class="close-search-btn" id="closeSearchBtn">✕</button>
+      </div>
+      <div class="search-results-box" id="searchResultsBox">
+        <p class="search-hint">Axtarmaq üçün yuxarıya ad yazın...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- CDN Scripts for High-End Creative Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+</html>
